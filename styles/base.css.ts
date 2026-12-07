@@ -13,7 +13,7 @@ globalStyle(':root', {
     '--soft': theme.color.primarySoft,
     '--red': theme.color.profit,
     '--blue': theme.color.loss,
-    '--sidebar': '240px',
+    '--sidebar': '216px',
     '--topbar': '72px',
     '--ease': 'cubic-bezier(0.22, 1, 0.36, 1)',
   },
@@ -39,7 +39,7 @@ globalStyle('button', {
     'background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease)',
 });
 globalStyle('button:disabled', { cursor: 'wait', opacity: 0.6 });
-globalStyle('button:focus-visible,input:focus-visible,summary:focus-visible', {
+globalStyle('button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible', {
   outline: '2px solid var(--primary)',
   outlineOffset: 4,
 });

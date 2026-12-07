@@ -1,5 +1,5 @@
 'use client';
-import { RefreshCw } from 'lucide-react';
+import { ChevronRight, RefreshCw } from 'lucide-react';
 import { useDashboard } from '@/hooks/use-dashboard';
 import { Button } from '@/components/ui/button';
 
@@ -7,6 +7,10 @@ export function AccountHeading() {
   const { selected, state, busy, setVersion } = useDashboard();
   return (
     <>
+      <div className="breadcrumb">
+        내 투자 <ChevronRight />
+        <span>계좌 확인</span>
+      </div>
       <div className="page-heading">
         <div>
           <h1>계좌 확인</h1>
@@ -16,6 +20,9 @@ export function AccountHeading() {
           </p>
         </div>
         <div className="heading-actions">
+          <span className={`mode-badge ${selected.live ? 'live' : ''}`}>
+            {selected.live ? '실투자 계좌' : '모의투자 계좌'}
+          </span>
           <Button
             variant="secondary"
             className="refresh-button"

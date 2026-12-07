@@ -1,18 +1,27 @@
 'use client';
 import type { Holding } from '@/lib/account';
 import { formatMoney, formatRate, tone, qty } from '@/lib/format';
+import { useHoldingSelection } from '@/hooks/use-holding-selection';
+import { HoldingSymbol } from './symbol';
 export function HoldingRow({ item }: { item: Holding }) {
+  const { holding, selectHolding } = useHoldingSelection();
   return (
-    <tr>
+    <tr data-selected={holding?.id === item.id} onClick={() => selectHolding(item.id)}>
       <td>
-        <div className="stock-title">
+        <button
+          className="stock-title stock-select"
+          aria-label={`${item.name} 상세보기`}
+          aria-pressed={holding?.id === item.id}
+          onClick={() => selectHolding(item.id)}
+        >
+          <HoldingSymbol item={item} />
           <div>
             <strong>{item.name}</strong>
             <span>
               {item.symbol} · {item.exchange}
             </span>
           </div>
-        </div>
+        </button>
       </td>
       <td>
         {qty(item.quantity)}
@@ -36,17 +45,23 @@ export function HoldingRow({ item }: { item: Holding }) {
   );
 }
 export function HoldingMobile({ item }: { item: Holding }) {
+  const { selectHolding } = useHoldingSelection();
   return (
     <article className="mobile-stock">
       <div className="mobile-stock-heading">
-        <div className="stock-title">
+        <button
+          className="stock-title stock-select"
+          aria-label={`${item.name} 상세보기`}
+          onClick={() => selectHolding(item.id)}
+        >
+          <HoldingSymbol item={item} />
           <div>
             <strong>{item.name}</strong>
             <span>
               {item.symbol} · {qty(item.quantity)}주
             </span>
           </div>
-        </div>
+        </button>
         <div className="mobile-stock-value">
           <strong>{formatMoney(item.valuation, item.currency)}</strong>
           <span className={tone(item.profitRate)}>{formatRate(item.profitRate)}</span>

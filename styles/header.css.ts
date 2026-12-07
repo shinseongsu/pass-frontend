@@ -13,10 +13,10 @@ globalStyle('.topbar', {
   borderBottom: '1px solid var(--line)',
 });
 globalStyle('.brand', {
-  width: 208,
+  width: 184,
   display: 'flex',
-  alignItems: 'baseline',
-  gap: 16,
+  alignItems: 'center',
+  gap: 12,
   flexShrink: 0,
 });
 globalStyle('.brand-name', {

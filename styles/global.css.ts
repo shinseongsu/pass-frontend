@@ -10,3 +10,7 @@ import './feedback.css';
 import './dialog.css';
 import './mobile-shell.css';
 import './mobile-data.css';
+import './inspector.css';
+import './portfolio.css';
+import './quick-search.css';
+import './restored-chrome.css';

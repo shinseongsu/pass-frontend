@@ -10,7 +10,7 @@ export function Holdings() {
     <>
       <section className="holdings-section" aria-label="보유 종목">
         <HoldingsHeading />
-        {data && <HoldingsToolbar />}
+        <HoldingsToolbar />
         <HoldingsContent />
         {data && (
           <div className="table-footer">

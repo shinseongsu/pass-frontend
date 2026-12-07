@@ -8,9 +8,7 @@ export function HoldingsHeading() {
     <>
       <div className="holdings-heading">
         <div>
-          <h2>
-            보유 종목 {data && <span className="count-badge">{holdings.length}</span>}
-          </h2>
+          <h2>보유 종목 {data && <span className="count-badge">{holdings.length}</span>}</h2>
         </div>
         <span className="updated-at" role="status">
           {state.phase === 'refreshing'

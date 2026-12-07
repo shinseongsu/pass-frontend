@@ -1,9 +1,9 @@
 'use client';
-import { CircleHelp, LayoutDashboard, X } from 'lucide-react';
+import { Activity, BarChart3, CircleHelp, Landmark, LayoutDashboard, X } from 'lucide-react';
 import { useDashboard } from '@/hooks/use-dashboard';
 
 export function Sidebar() {
-  const { mobileMenu, setMobileMenu, setHelp } = useDashboard();
+  const { mobileMenu, setMobileMenu, setHelp, selected, state, data, busy } = useDashboard();
   return (
     <>
       {mobileMenu && (
@@ -34,7 +34,33 @@ export function Sidebar() {
             <span>계좌 확인</span>
           </button>
         </nav>
+        <div className="sidebar-divider" />
+        <span className="section-label">다음 기능</span>
+        <button className="future-menu" disabled>
+          <BarChart3 />
+          <span>투자 분석</span>
+          <small>준비 중</small>
+        </button>
+        <button className="future-menu" disabled>
+          <Activity />
+          <span>자동매매</span>
+          <small>준비 중</small>
+        </button>
         <div className="sidebar-bottom">
+          <div className="broker-card">
+            <Landmark />
+            <strong>한국투자증권</strong>
+            <p>{selected.label}</p>
+            <span className={`broker-status ${state.error ? 'error' : ''}`}>
+              {busy
+                ? '조회 중'
+                : state.error
+                  ? '설정·연결 확인 필요'
+                  : data
+                    ? '잔고 조회 완료'
+                    : '조회 전'}
+            </span>
+          </div>
           <button
             className="help-button"
             onClick={() => {

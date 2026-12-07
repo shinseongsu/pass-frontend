@@ -1,5 +1,7 @@
 import { atom } from 'jotai';
 import { getEnvironment, type EnvironmentId } from '@/lib/environments';
+import { holdingIdAtom, holdingSheetAtom } from './holding-atoms';
+import { overlay } from 'overlay-kit';
 
 export const environmentAtom = atom<EnvironmentId>('kr-demo');
 export const hydratedAtom = atom(false);
@@ -27,6 +29,9 @@ export const selectEnvironmentAtom = atom(null, (_get, set, value: EnvironmentId
   set(environmentAtom, environment.id);
   set(queryAtom, '');
   set(filterAtom, 'all');
+  set(holdingIdAtom, null);
+  set(holdingSheetAtom, false);
+  overlay.unmountAll();
   try {
     localStorage.setItem(storageKey, environment.id);
   } catch {

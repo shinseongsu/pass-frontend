@@ -1,6 +1,7 @@
 'use client';
 import { useDashboard } from '@/hooks/use-dashboard';
 import { formatMoney } from '@/lib/format';
+import { Coins } from 'lucide-react';
 
 export function CashCard() {
   const { selected, data, busy, holdings, summary } = useDashboard();
@@ -9,6 +10,7 @@ export function CashCard() {
       <article className="summary-card">
         <div className="card-label">
           <span>{selected.market === 'US' ? '보유 종목' : '예수금'}</span>
+          <Coins />
         </div>
         {busy && !data ? (
           <div className="skeleton skeleton-value" />

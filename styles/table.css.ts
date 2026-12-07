@@ -7,19 +7,19 @@ globalStyle('th', {
   fontSize: 12,
   fontWeight: 400,
   color: 'var(--muted)',
-  padding: '12px 16px',
+  padding: '12px 10px',
   borderBlock: '1px solid var(--line)',
   background: 'var(--bg)',
 });
 globalStyle('td', {
-  padding: '20px 16px',
+  padding: '18px 10px',
   textAlign: 'right',
   fontSize: 14,
   borderBottom: '1px solid var(--line)',
   lineHeight: 1.5,
 });
 globalStyle('th:first-child,td:first-child', { paddingLeft: 24, textAlign: 'left' });
-globalStyle('th:first-child', { minWidth: 172 });
+globalStyle('th:first-child', { minWidth: 184 });
 globalStyle('th:last-child,td:last-child', { paddingRight: 24 });
 globalStyle('tbody tr:last-child td', { borderBottom: 0 });
 globalStyle('tbody tr:hover', { background: '#f8faff' });

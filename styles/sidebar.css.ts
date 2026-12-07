@@ -10,6 +10,7 @@ globalStyle('.sidebar', {
   display: 'flex',
   flexDirection: 'column',
   zIndex: 15,
+  overflowY: 'auto',
   background: 'var(--surface)',
   borderRight: '1px solid var(--line)',
 });
@@ -58,6 +59,6 @@ globalStyle('.broker-label', {
 globalStyle('.broker-label span', { display: 'block', marginTop: 4 });
 globalStyle('.main-content', {
   marginLeft: 'var(--sidebar)',
-  padding: '40px 40px 32px',
-  maxWidth: 1600,
+  padding: '28px 32px 32px',
+  maxWidth: 1800,
 });

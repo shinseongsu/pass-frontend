@@ -9,6 +9,10 @@ import { SummaryGrid } from './summary/summary-grid';
 import { Holdings } from './holdings/holdings';
 import { AccountNotes } from './layout/account-notes';
 import { HelpDialog } from './layout/help-dialog';
+import { QuickSearch } from './layout/quick-search';
+import { HoldingDetailPanel, HoldingSheet } from './holdings/detail-panel';
+import { HoldingAllocation } from './holdings/allocation';
+import { PortfolioFilters } from './holdings/portfolio-filters';
 export default function Dashboard() {
   useAccount();
   return (
@@ -20,10 +24,21 @@ export default function Dashboard() {
         <AccountStrip />
         <ErrorBanner />
         <SummaryGrid />
-        <Holdings />
-        <AccountNotes />
+        <PortfolioFilters />
+        <div className="account-workspace">
+          <div className="account-content-column">
+            <Holdings />
+            <AccountNotes />
+          </div>
+          <aside className="account-inspector">
+            <HoldingDetailPanel />
+            <HoldingAllocation />
+          </aside>
+        </div>
       </main>
       <HelpDialog />
+      <QuickSearch />
+      <HoldingSheet />
     </div>
   );
 }

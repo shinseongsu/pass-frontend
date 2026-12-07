@@ -5,8 +5,7 @@ import { ProfitCard } from './profit-card';
 import { PurchaseCard } from './purchase-card';
 import { CashCard } from './cash-card';
 export function SummaryGrid() {
-  const { busy, state, data } = useDashboard();
-  if (state.error && !data) return null;
+  const { busy } = useDashboard();
   return (
     <>
       <section className="summary-grid" aria-label="계좌 요약" aria-busy={busy}>

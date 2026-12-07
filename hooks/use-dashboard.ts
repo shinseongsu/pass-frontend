@@ -3,6 +3,8 @@
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { getEnvironment } from '@/lib/environments';
 import { accountAtom } from '@/state/account-atoms';
+import { holdingSortAtom } from '@/state/holding-atoms';
+import { matchesHolding } from '@/lib/search';
 import {
   environmentAtom,
   hydratedAtom,
@@ -21,6 +23,7 @@ export function useDashboard() {
   const selected = getEnvironment(environment)!;
   const [query, setQuery] = useAtom(queryAtom);
   const [filter, setFilter] = useAtom(filterAtom);
+  const [sort, setSort] = useAtom(holdingSortAtom);
   const [mobileMenu, setMobileMenu] = useAtom(mobileMenuAtom);
   const [help, setHelp] = useAtom(helpAtom);
   const setVersion = useSetAtom(refreshAtom);
@@ -30,10 +33,15 @@ export function useDashboard() {
   const holdings = data?.holdings ?? [];
   const visible = holdings.filter(
     (item) =>
-      `${item.name} ${item.symbol}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()) &&
+      matchesHolding(item, query) &&
       (filter === 'all' ||
         (filter === 'profit' ? Number(item.profit) > 0 : Number(item.profit) < 0)),
   );
+  if (sort !== 'default') {
+    const value = (item: (typeof visible)[number]) =>
+      item[sort] == null ? -Infinity : Number(item[sort]);
+    visible.sort((a, b) => value(b) - value(a));
+  }
   return {
     environment,
     selected,
@@ -47,6 +55,8 @@ export function useDashboard() {
     setQuery,
     filter,
     setFilter,
+    sort,
+    setSort,
     mobileMenu,
     setMobileMenu,
     help,

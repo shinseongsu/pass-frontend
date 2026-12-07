@@ -7,7 +7,7 @@ globalStyle('.topbar', {
       height: 'auto',
       minHeight: 120,
       display: 'grid',
-      gridTemplateColumns: '1fr auto',
+      gridTemplateColumns: '1fr auto auto',
       gap: '12px',
       padding: '16px',
       position: 'sticky',
@@ -18,7 +18,7 @@ globalStyle('.brand', { '@media': { [mobile]: { width: 'auto', gap: 12 } } });
 globalStyle('.brand-name', { '@media': { [mobile]: { fontSize: 24 } } });
 globalStyle('.header-end', { '@media': { [mobile]: { display: 'none' } } });
 globalStyle('.mobile-menu', {
-  '@media': { [mobile]: { display: 'grid', gridColumn: 2, gridRow: 1 } },
+  '@media': { [mobile]: { display: 'grid', gridColumn: 3, gridRow: 1 } },
 });
 globalStyle('.environment-switch', {
   '@media': {
@@ -77,7 +77,7 @@ globalStyle('.summary-grid', {
   '@media': { '(max-width:1200px)': { gridTemplateColumns: 'repeat(2,minmax(0,1fr))' } },
 });
 globalStyle('.summary-card:nth-child(3)', {
-  '@media': { '(max-width:1200px)': { borderLeft: 0 } },
+  '@media': { '(max-width:1200px)': { borderLeft: '1px solid var(--line)' } },
 });
 globalStyle('.summary-card:nth-child(n+3)', {
   '@media': { '(max-width:1200px)': { borderTop: '1px solid var(--line)' } },
@@ -91,7 +91,7 @@ globalStyle('.summary-card.profit-card', {
   '@media': {
     [mobile]: {
       gridColumn: '1 / -1',
-      borderLeft: 0,
+      borderLeft: '1px solid var(--line)',
       borderTop: '1px solid var(--line)',
       display: 'grid',
       gridTemplateColumns: '1fr auto',
