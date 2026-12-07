@@ -22,6 +22,8 @@ pnpm dev
 - 계좌 요약과 보유 종목, 종목 검색과 수익·손실 필터
 - 조회 중·새로고침 중·오류·빈 결과를 구분해 표시
 - 데스크톱 표와 모바일 종목 목록
+- 종목 선택과 상세 정보, 평가금액·수익률 정렬, 보유 종목 평가비중
+- `/` 단축키로 빠른 검색, 한글 초성 검색, 방향키와 Enter로 종목 선택
 
 실제 조회 가능 환경은 API 서버의 인증 설정과 지원 범위에 따릅니다. 브라우저에 계좌 인증정보를 보관하지 않습니다.
 
@@ -47,6 +49,8 @@ pnpm build
 
 - 스타일: vanilla-extract
 - 공유 상태: Jotai
+- 검색창 관리: Toss [overlay-kit](https://github.com/toss/overlay-kit), MIT 라이선스
+- 한글 초성 검색: Toss [es-hangul](https://es-hangul.slash.page/), MIT 라이선스
 - 아이콘: Lucide
 - 한글 글꼴: Noto Sans KR, 프로젝트에서 직접 제공
 - ESLint: 빈 줄과 주석을 포함해 파일당 최대 149줄

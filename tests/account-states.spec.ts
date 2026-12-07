@@ -16,15 +16,23 @@ test('loading, failure, retry and empty account are distinct', async ({ page }) 
   await page.goto('/');
   await expect(page.getByText('계좌 정보를 불러오고 있어요', { exact: true })).toBeVisible();
   await expect(page.locator('.error-banner[role="alert"]')).toContainText('서버의 계좌 연결 설정');
-  await expect(page.getByRole('region', { name: '계좌 요약' })).toHaveCount(0);
-  await expect(page.getByRole('textbox', { name: '종목 검색' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: '계좌 요약' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: '종목 검색' })).toBeDisabled();
   await expect(page.getByText('test-request', { exact: true })).toBeHidden();
   await page.getByText('오류 확인 번호', { exact: true }).click();
   await expect(page.getByText('test-request', { exact: true })).toBeVisible();
-  await page.screenshot({ path: 'test-results/error-desktop.png', fullPage: true });
+  await page.screenshot({
+    path: 'test-results/error-desktop.png',
+    fullPage: true,
+    animations: 'disabled',
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: 'test-results/error-mobile.png', fullPage: true });
+  await page.screenshot({
+    path: 'test-results/error-mobile.png',
+    fullPage: true,
+    animations: 'disabled',
+  });
   await page.unroute('**/api/account?*');
   await page.route('**/api/account?*', (route) =>
     route.fulfill({ json: snapshot('kr-demo', true) }),
@@ -35,7 +43,7 @@ test('loading, failure, retry and empty account are distinct', async ({ page }) 
 test('failed refresh keeps the last snapshot and labels it as old data', async ({ page }) => {
   await mockAccounts(page);
   await page.goto('/');
-  await expect(page.getByText('₩28,475,000', { exact: true })).toBeVisible();
+  await expect(page.getByText('₩8,638,000', { exact: true })).toBeVisible();
   await page.unroute('**/api/account?*');
   await page.route('**/api/account?*', (route) =>
     route.fulfill({
@@ -49,5 +57,5 @@ test('failed refresh keeps the last snapshot and labels it as old data', async (
   );
   await page.getByRole('button', { name: '새로고침', exact: true }).click();
   await expect(page.locator('.error-banner')).toContainText('마지막으로 조회한 결과');
-  await expect(page.getByText('₩28,475,000', { exact: true })).toBeVisible();
+  await expect(page.getByText('₩8,638,000', { exact: true })).toBeVisible();
 });

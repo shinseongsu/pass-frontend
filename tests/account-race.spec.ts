@@ -8,8 +8,8 @@ test('late response from the old environment cannot overwrite the new one', asyn
   });
   await page.goto('/');
   await page.getByRole('button', { name: '미국 모의투자', exact: true }).click();
-  await expect(page.getByText('US$18,247.50', { exact: true })).toBeVisible();
+  await expect(page.getByText('US$18,247.48', { exact: true })).toBeVisible();
   await page.waitForTimeout(1400);
-  await expect(page.getByText('US$18,247.50', { exact: true })).toBeVisible();
-  await expect(page.getByText('₩28,475,000', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('US$18,247.48', { exact: true })).toBeVisible();
+  await expect(page.getByText('₩8,638,000', { exact: true })).toHaveCount(0);
 });

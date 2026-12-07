@@ -13,13 +13,21 @@ test('desktop and mobile stay within viewport and provide usable menus', async (
       ),
     ),
   ).toBe(true);
-  await page.screenshot({ path: 'test-results/desktop.png', fullPage: true });
+  await page.screenshot({
+    path: 'test-results/desktop.png',
+    fullPage: true,
+    animations: 'disabled',
+  });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.mobile-stock').first()).toBeVisible();
   await expect(page.getByRole('table')).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: 'test-results/mobile.png', fullPage: true });
+  await page.screenshot({
+    path: 'test-results/mobile.png',
+    fullPage: true,
+    animations: 'disabled',
+  });
   await page.getByRole('button', { name: '메뉴 열기', exact: true }).click();
   await expect(page.getByRole('button', { name: '계좌 확인', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '이용 안내', exact: true }).click();
