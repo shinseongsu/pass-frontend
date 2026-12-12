@@ -1,0 +1,70 @@
+import type { AccountSnapshot } from '@pass/api-client';
+export function snapshot(environment = 'kr-demo', empty = false): AccountSnapshot {
+  const us = environment.startsWith('us');
+  return {
+    environment: environment as AccountSnapshot['environment'],
+    currency: us ? 'USD' : 'KRW',
+    updatedAt: '2026-12-07T05:32:10Z',
+    summary: {
+      valuation: us ? '18247.48' : '8638000',
+      purchaseAmount: us ? '16950' : '8397500',
+      profit: us ? '1297.48' : '240500',
+      profitRate: us ? '7.65' : '2.86',
+      cash: us ? null : '3524800',
+      totalAssets: null,
+    },
+    holdings: empty
+      ? []
+      : [
+          {
+            id: '1',
+            symbol: us ? 'AAPL' : '005930',
+            name: us ? '애플' : '삼성전자',
+            exchange: us ? 'NASD' : 'KRX',
+            currency: us ? 'USD' : 'KRW',
+            quantity: '35',
+            availableQuantity: '35',
+            averagePrice: us ? '170' : '68500',
+            currentPrice: us ? '190' : '72800',
+            purchaseAmount: us ? '5950' : '2397500',
+            valuation: us ? '6650' : '2548000',
+            profit: us ? '700' : '150500',
+            profitRate: us ? '11.76' : '6.28',
+            priceChangeRate: us ? null : '1.23',
+          },
+          {
+            id: '2',
+            symbol: us ? 'MSFT' : '000660',
+            name: us ? '마이크로소프트' : 'SK하이닉스',
+            exchange: us ? 'NASD' : 'KRX',
+            currency: us ? 'USD' : 'KRW',
+            quantity: '20',
+            availableQuantity: '18',
+            averagePrice: us ? '400' : '180000',
+            currentPrice: us ? '415.6' : '175500',
+            purchaseAmount: us ? '8000' : '3600000',
+            valuation: us ? '8312' : '3510000',
+            profit: us ? '312' : '-90000',
+            profitRate: us ? '3.9' : '-2.5',
+            priceChangeRate: us ? null : '-0.85',
+          },
+          {
+            id: '3',
+            symbol: us ? 'NVDA' : '035420',
+            name: us ? '엔비디아' : 'NAVER',
+            exchange: us ? 'NASD' : 'KRX',
+            currency: us ? 'USD' : 'KRW',
+            quantity: '12',
+            availableQuantity: '12',
+            averagePrice: us ? '250' : '200000',
+            currentPrice: us ? '273.79' : '215000',
+            purchaseAmount: us ? '3000' : '2400000',
+            valuation: us ? '3285.48' : '2580000',
+            profit: us ? '285.48' : '180000',
+            profitRate: us ? '9.52' : '7.5',
+            priceChangeRate: us ? null : '0.93',
+          },
+        ],
+    notices: ['조회 시점의 계좌 정보입니다. 현재가와 등락률은 KRX 기준입니다.'],
+  };
+}

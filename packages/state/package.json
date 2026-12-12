@@ -1,0 +1,23 @@
+{
+  "name": "@pass/state",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@pass/api-client": "workspace:*",
+    "es-hangul": "2.4.0"
+  },
+  "peerDependencies": {
+    "jotai": "^3.1.0",
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@pass/config": "workspace:*",
+    "@types/react": "19.3.3",
+    "jotai": "3.1.0",
+    "react": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}

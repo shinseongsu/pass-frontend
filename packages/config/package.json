@@ -1,0 +1,17 @@
+{
+  "name": "@pass/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.next.json": "./tsconfig.next.json",
+    "./eslint-base": "./src/eslint-base.mjs"
+  },
+  "peerDependencies": {
+    "eslint": "9.39.5"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5"
+  }
+}
