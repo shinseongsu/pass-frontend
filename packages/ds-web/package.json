@@ -1,0 +1,25 @@
+{
+  "name": "@pass/ds-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["*.css.ts"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css.ts"
+  },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@pass/tokens": "workspace:*",
+    "@vanilla-extract/css": "1.21.3"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@pass/config": "workspace:*",
+    "@types/react": "19.3.3",
+    "react": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}

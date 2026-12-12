@@ -1,0 +1,5 @@
+{
+  "extends": "@pass/config/tsconfig.base.json",
+  "compilerOptions": { "lib": ["esnext"] },
+  "include": ["src"]
+}
