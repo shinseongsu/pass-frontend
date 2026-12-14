@@ -38,6 +38,13 @@ export const socialLoginUrl = (provider: SocialProvider, next = '/', baseUrl = '
 export const socialLinkUrl = (provider: SocialProvider, baseUrl = '') =>
   `${baseUrl}${oauth}/${provider}/link`;
 
+/**
+ * T-6: an account without a password confirms turning a strategy on by logging in again with a linked provider. The
+ * server sends the browser back to [next] with the one-time token in the fragment (`#stepUp=…&target=…`).
+ */
+export const socialStepUpUrl = (provider: SocialProvider, target: string, next = '/strategies', baseUrl = '') =>
+  `${baseUrl}${oauth}/${provider}/step-up?purpose=STRATEGY_ENABLE&target=${encodeURIComponent(target)}&next=${encodeURIComponent(next)}`;
+
 export const fetchPendingSignUp = (options: Base = {}) =>
   callApi<PendingSignUp>(`${oauth}/pending`, options);
 

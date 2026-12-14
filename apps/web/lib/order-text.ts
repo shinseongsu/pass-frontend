@@ -28,6 +28,7 @@ export const openStatuses = new Set<TradeOrder['status']>([
 export const rejectText: Record<string, string> = {
   INSUFFICIENT_CASH: '주문 가능 금액이 부족해요 · 수량을 줄여 다시 주문해 주세요',
   INSUFFICIENT_QUANTITY: '매도할 수 있는 수량보다 많아요 · 수량을 줄여 다시 주문해 주세요',
+  NOT_SENT: '주문 서버에 닿지 못했어요 · 잠시 뒤 다시 해 주세요',
   MARKET_CLOSED: '지금은 주문을 받지 않아요 · 정규장이 열리면 다시 주문해 주세요',
   QUOTE_UNAVAILABLE: '최근 가격을 받지 못했어요 · 잠시 뒤 다시 주문해 주세요',
   QUOTE_STALE: '가격이 오래됐어요 · 가격을 다시 받은 뒤 주문해 주세요',
@@ -48,6 +49,9 @@ export const rejectText: Record<string, string> = {
   SNAPSHOT_STALE: '계좌 정보를 확인하지 못했어요 · 매도는 할 수 있고, 매수는 잠시 뒤 다시 해 주세요',
   LIVE_ENV_FORBIDDEN: '가상계좌에서만 주문할 수 있어요 · 가상계좌를 골라 주세요',
   ORDER_AMOUNT_TOO_SMALL: '최소 주문 금액(5,000원)보다 작아요 · 금액이나 수량을 늘려 주세요',
+  STRATEGY_ORDER_AMOUNT_EXCEEDED: '이 전략이 한 번에 주문할 수 있는 금액을 넘었어요 · 수량이나 금액을 줄여 주세요',
+  STRATEGY_DAILY_COUNT_EXCEEDED: '이 전략의 오늘 주문 횟수를 다 써서 꺼졌어요 · 내일 다시 켜 주세요',
+  STRATEGY_DAILY_AMOUNT_EXCEEDED: '이 전략이 오늘 매수할 수 있는 금액을 다 써서 꺼졌어요 · 내일 다시 켜 주세요',
 };
 export const rejectReason = (code: string) =>
   rejectText[code] ?? '주문 조건이 맞지 않아요 · 가격과 수량을 확인해 다시 주문해 주세요';

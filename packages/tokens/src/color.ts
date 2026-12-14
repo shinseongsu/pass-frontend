@@ -29,6 +29,8 @@ export const color = {
   // Warnings and errors are brown, never red (red means up/buy).
   warning: '#9a5a0c',
   warningSoft: '#fff5e8',
+  // "Working as it should" (a status dot on the admin screens, 아키텍처 Q-13). Green, never used for money moves.
+  ok: '#1f8a5b',
 } as const;
 
 export type ColorToken = keyof typeof color;

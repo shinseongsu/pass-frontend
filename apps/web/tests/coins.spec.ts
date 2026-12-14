@@ -4,7 +4,7 @@ import { test, expect } from './fixtures';
 const coinAccount = '0193a1b2-0000-7000-8000-00000000c001';
 
 /** The coin account (19-d) with 0.001 BTC, Upbit pairs and a BTC price; each piece can be replaced by a test. */
-async function coinScreen(page: Page, options: { pairsHidden?: boolean } = {}) {
+async function coinScreen(page: Page, options: { pairsHidden?: boolean; orders?: unknown[] } = {}) {
   await page.route('**/api/v1/accounts', (route) =>
     route.fulfill({
       json: {
@@ -31,7 +31,7 @@ async function coinScreen(page: Page, options: { pairsHidden?: boolean } = {}) {
       },
     }),
   );
-  await page.route('**/api/v1/accounts/orders?*', (route) => route.fulfill({ json: { orders: [] } }));
+  await page.route('**/api/v1/accounts/orders?*', (route) => route.fulfill({ json: { orders: options.orders ?? [] } }));
   await page.route('**/api/v1/market/crypto/pairs', (route) =>
     options.pairsHidden
       ? route.fulfill({ status: 503, json: { code: 'NO_SHAREABLE_SOURCE', message: '지금 보여 드릴 수 있는 시세 출처가 없습니다.', requestId: 't' } })
@@ -100,4 +100,19 @@ test('a 유의 coin warns before the order; without Upbit visibility the coin is
   await page.getByLabel('코인 찾기').fill('eth');
   await page.getByRole('button', { name: 'KRW-ETH 보기 ›' }).click();
   await expect(page.getByText('KRW-ETH', { exact: true })).toBeVisible();
+});
+
+test('a recent coin order shows what was ordered and how it went on separate lines, with cancel while it waits', async ({ page }) => {
+  await coinScreen(page, { orders: [{ orderId: 'o9', clientOrderId: 'c9', symbol: 'KRW-BTC', exchange: 'UPBIT', side: 'BUY', orderType: 'LIMIT',
+    quantity: '0.0001', limitPrice: '62633000', status: 'ACCEPTED', rejectCode: null, filledQuantity: '0', averageFillPrice: null,
+    acceptedAt: '2026-12-13T12:58:00Z', updatedAt: '2026-12-13T12:58:00Z', orderAmount: null }] });
+  await page.goto('/coins');
+  const row = page.getByRole('region', { name: '최근 주문' }).getByRole('listitem');
+  const head = row.locator('strong');
+  const detail = row.locator('.list-row-main > span').first();
+  await expect(head).toHaveText('KRW-BTC 매수 · 62,633,000원');
+  await expect(detail).toContainText('0.0001 BTC');
+  const [a, b] = [await head.boundingBox(), await detail.boundingBox()];
+  expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1);
+  await expect(row.getByRole('button', { name: '취소' })).toBeVisible();
 });

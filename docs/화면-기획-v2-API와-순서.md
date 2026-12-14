@@ -18,7 +18,7 @@
 | 호가 단위(−/+ 버튼, 틀린 가격 제안)·가격 제한·거래정지 | `GET /api/v1/instruments/{exchange}/{symbol}` | :46 | `fetchInstrument` |
 | 장 상태 한 줄, 다음 장 시각 | `GET /api/v1/calendar` | :52 | `fetchCalendar` |
 | 현재가·어제보다·자세히(시가·고가·저가·거래량) | `GET /api/v1/market/quotes/{market}/{symbol}`, SSE `/api/v1/market/stream` | `market-server/.../QuoteController.kt:20`, `StreamController.kt:30` | `fetchQuote`, `marketStreamPath` |
-| 주문 내역 오른쪽 알림 | `GET /api/v1/notifications` | `notification-server/.../NotificationController.kt:26`, `backend/docs/점검/에이전트-메모.md` | **없음 → 추가** |
+| 주문 내역 오른쪽 알림 | `GET /api/v1/notifications` | `notification-server/.../NotificationController.kt:26`, `backend/docs/점검/작업 메모` | **없음 → 추가** |
 | 내 정보 | `/api/v1/me/*`, `/api/v1/auth/*` | `auth-server/.../MeController.kt`, `AuthController.kt` | `auth.ts` |
 | 증권사 계좌(키 주인) | `GET /api/account` | `account-server/.../AccountController.kt:16` | `fetchAccount` |
 

@@ -28,3 +28,4 @@ export {
 } from './market-atoms';
 export { virtualMarketAtom, virtualRefreshAtom } from './virtual-atoms';
 export { coinSymbolAtom } from './coin-atoms';
+export { strategyRefreshAtom } from './strategy-atoms';

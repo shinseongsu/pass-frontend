@@ -10,6 +10,8 @@ export type CallOptions = {
   signal?: AbortSignal;
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   body?: unknown;
+  /** Extra request headers, e.g. `X-Step-Up-Token` for one confirmed action. */
+  headers?: Record<string, string>;
 };
 
 const offline: ApiError = {
@@ -40,13 +42,14 @@ export function refreshLogin(baseUrl = '', path = customerRefreshPath): Promise<
 }
 
 async function send(path: string, options: CallOptions): Promise<Response> {
-  const { baseUrl = '', signal, method = 'GET', body } = options;
+  const { baseUrl = '', signal, method = 'GET', body, headers: extra } = options;
+  const json: Record<string, string> = body === undefined ? {} : { 'Content-Type': 'application/json' };
   return fetch(`${baseUrl}${path}`, {
     method,
     signal,
     cache: 'no-store',
     credentials: 'include',
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    headers: { ...json, ...extra },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }

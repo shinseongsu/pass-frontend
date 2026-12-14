@@ -31,8 +31,14 @@ test('desktop and mobile stay within viewport and keep the menu in reach', async
   // One menu on every width: the top bar keeps all three places in reach on a phone. C1: the securities-company
   // balance is not in it; `/broker` still opens for the key owner who types it.
   const nav = page.getByRole('navigation', { name: '주요 기능' });
-  for (const label of ['홈', '종목 찾기', '주문 내역'])
-    await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible();
+  // 2026-12-13 점검: "자동 주문" was visible to the test but cut off past the right edge on a phone. Every tab must sit
+  // wholly inside the screen.
+  for (const label of ['홈', '종목 찾기', '코인', '주문 내역', '자동 주문']) {
+    const link = nav.getByRole('link', { name: label, exact: true });
+    await expect(link).toBeVisible();
+    const box = await link.boundingBox();
+    expect(box && box.x >= 0 && box.x + box.width <= 390).toBe(true);
+  }
   await expect(nav.getByRole('link', { name: '증권사 계좌' })).toHaveCount(0);
   for (const width of [320, 768, 1024]) {
     await page.setViewportSize({ width, height: 900 });

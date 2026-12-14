@@ -27,3 +27,7 @@ globalStyle('.coin-field', { display: 'grid', gap: 8, fontSize: 15, fontWeight: 
 globalStyle('.coin-available', { display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 14 });
 globalStyle('.coin-confirm', { display: 'grid', gap: 12 });
 globalStyle('.coin-tax', { padding: '0 4px' });
+// Recent coin orders: what was ordered on one line, how it went on the next, cancel on the right.
+globalStyle('.order-row', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 0' });
+globalStyle('.list-row-main', { display: 'grid', gap: 4, minWidth: 0 });
+globalStyle('.list-row-main span', { fontSize: 14, color: 'var(--secondary)' });

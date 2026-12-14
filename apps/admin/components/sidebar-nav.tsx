@@ -5,7 +5,9 @@ import { usePathname } from 'next/navigation';
 import {
   Activity,
   BarChart3,
+  CalendarClock,
   Database,
+  FileText,
   Gauge,
   Inbox,
   ListChecks,
@@ -27,6 +29,8 @@ const icons: Record<string, LucideIcon> = {
   market: Activity,
   instruments: Database,
   strategies: Workflow,
+  rights: CalendarClock,
+  insight: FileText,
   messages: Inbox,
   traces: Search,
   stats: BarChart3,

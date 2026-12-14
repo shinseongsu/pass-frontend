@@ -16,6 +16,7 @@ import { when } from '@/lib/market-time';
 import { DayRange } from './day-range';
 import { MyHolding } from './my-holding';
 import { StockDetails } from './stock-details';
+import { StockDisclosures } from './stock-disclosures';
 import { lateNote, StockHead } from './stock-head';
 
 type Props = { exchange: string; symbol: string };
@@ -84,6 +85,7 @@ export function StockView({ exchange, symbol }: Props) {
           <DayRange quote={quote?.rest ?? null} price={ctx.price} currency={currency} />
           <MyHolding holding={holding} />
           <StockDetails detail={detail} quote={quote?.rest ?? null} currency={currency} />
+          <StockDisclosures market={market} symbol={symbol} />
         </div>
         <button type="button" className="sheet-backdrop" data-open={sheet} aria-hidden="true" tabIndex={-1}
           onClick={() => setSheet(false)} />

@@ -8,15 +8,18 @@ export default function Page() {
       <header className={styles.header}>
         <h1 className={styles.title}>운영 메뉴</h1>
         <p className={styles.lead}>
-          모든 관리 기능은 관리 서버가 생기는 12단계에서 연결됩니다. 지금은 관리 API를 부르지
-          않습니다.
+          바꾸는 조작은 모두 사유와 함께 감사 기록에 남아요. 긴급 정지 끄기, 한도 바꾸기, 보류 풀기는
+          OTP를 다시 입력해요
         </p>
       </header>
       <ul className={styles.grid}>
         {sections.map((item) => (
           <li key={item.slug}>
             <Link href={`/${item.slug}`} className={styles.tile}>
-              <span className={styles.tileTitle}>{item.label}</span>
+              <span className={styles.tileTitle}>
+                {item.label}
+                {item.wait ? ' · 준비 중' : ''}
+              </span>
               <span className={styles.tileText}>{item.summary}</span>
             </Link>
           </li>

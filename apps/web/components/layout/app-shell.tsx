@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Coins, House, ReceiptText, Search } from 'lucide-react';
+import { Coins, House, ReceiptText, Repeat, Search } from 'lucide-react';
 import { HealthBanner } from './health-banner';
 import { UserMenu } from './user-menu';
 
@@ -11,6 +11,7 @@ const links = [
   { href: '/instruments', label: '종목 찾기', icon: Search, also: [] },
   { href: '/coins', label: '코인', icon: Coins, also: [] },
   { href: '/orders', label: '주문 내역', icon: ReceiptText, also: [] },
+  { href: '/strategies', label: '자동 주문', icon: Repeat, also: [] },
 ];
 
 const active = (pathname: string, link: (typeof links)[number]) =>
@@ -18,7 +19,7 @@ const active = (pathname: string, link: (typeof links)[number]) =>
     ? pathname === '/' || link.also.includes(pathname)
     : pathname === link.href || pathname.startsWith(`${link.href}/`);
 
-/** One top bar for every signed-in screen: the product name, the four places to go, and who is logged in. */
+/** One top bar for every signed-in screen: the product name, the places to go, and who is logged in. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return (

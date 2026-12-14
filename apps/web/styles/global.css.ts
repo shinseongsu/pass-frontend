@@ -14,3 +14,6 @@ import './stock.css';
 import './coin.css';
 import './home.css';
 import './chart.css';
+import './strategy.css';
+import './backtest.css';
+import './insight.css';

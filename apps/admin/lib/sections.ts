@@ -1,110 +1,66 @@
-// Admin areas from 서버구성_아키텍처.md 9장 and the admin API list in
-// 02-입구-인증-관리.md 6.3. Nothing here is live data.
+// Admin areas (서버구성_아키텍처.md 9장, 02-입구-인증-관리.md 6.3). `wait` = not connected yet, with the reason shown on
+// the page; every other area reads and acts on the real /admin/v1 API (12단계).
 export type AdminSection = {
   slug: string;
   label: string;
   summary: string;
   server: string;
-  apis: string[];
+  wait?: { reason: string; apis: string[] };
 };
 
 export const sections: AdminSection[] = [
-  {
-    slug: 'emergency',
-    label: '긴급 조치',
-    summary: '긴급 정지 켜기·끄기, 모든 전략 멈춤',
-    server: 'risk, strategy',
-    apis: [
-      'GET /admin/v1/kill-switch',
-      'POST /admin/v1/kill-switch/on',
-      'POST /admin/v1/kill-switch/off',
-      'POST /admin/v1/strategies/stop-all',
-    ],
-  },
-  {
-    slug: 'limits',
-    label: '한도',
-    summary: '1회·하루 한도, 손실 한도, 자동 정지 조건 변경',
-    server: 'risk',
-    apis: ['GET /admin/v1/limits', 'PUT /admin/v1/limits'],
-  },
+  { slug: 'emergency', label: '긴급 조치', summary: '모든 새 주문 멈추기와 다시 받기', server: 'risk' },
+  { slug: 'limits', label: '한도', summary: '시장별 기본값, 운영자가 덮어쓴 한도와 바꾸기', server: 'risk' },
   {
     slug: 'orders',
     label: '주문 운영',
-    summary: '결과 불명(UNKNOWN) 주문 목록과 수동 확인 요청, 대사 즉시 실행, 대사 불일치 목록',
-    server: 'trade',
-    apis: [
-      'GET /admin/v1/orders/unknown',
-      'POST /admin/v1/orders/{orderId}/recheck',
-      'POST /admin/v1/orders/{orderId}/manual-resolve',
-      'POST /admin/v1/reconciliations',
-      'GET /admin/v1/reconciliations/mismatches',
-    ],
+    summary: '결과를 모르는 주문 다시 묻기, 원장 대사로 멈춘 계좌 풀기',
+    server: 'trade, broker-virtual',
   },
   {
     slug: 'brokers',
     label: '증권사 연결',
-    summary: 'KIS·키움 연결 상태, 차단기 상태, 수동 차단·재개, 토큰 만료 시각 (토큰 값은 표시하지 않음)',
-    server: 'broker-kis, broker-kiwoom',
-    apis: [
-      'GET /admin/v1/brokers',
-      'POST /admin/v1/brokers/{broker}/circuit/open',
-      'POST /admin/v1/brokers/{broker}/circuit/close',
-    ],
+    summary: '증권사·거래소 연결 상태와 KIS 모의계좌 잔고',
+    server: 'broker-*',
   },
-  {
-    slug: 'market',
-    label: '시세',
-    summary: '구독 중인 종목 수, 현재 시세 출처, 시세 지연',
-    server: 'market',
-    apis: ['GET /admin/v1/market'],
-  },
-  {
-    slug: 'instruments',
-    label: '기준 정보',
-    summary: '종목·휴장일 다시 불러오기, 마지막 갱신 시각',
-    server: 'instrument',
-    apis: ['POST /admin/v1/instruments/reload'],
-  },
+  { slug: 'market', label: '시세', summary: '사용자 화면에 보이는 시세 상태와 연결별 상태', server: 'market' },
+  { slug: 'instruments', label: '기준 정보', summary: '장 시작 전 준비를 지금 실행', server: 'instrument' },
   {
     slug: 'strategies',
     label: '전략',
-    summary: '전략별 켜기·끄기, 전략별 한도, 최근 신호',
+    summary: '사용자 전략 목록과 끄기, 최근 판단. 모두 멈추기는 긴급 조치의 전략 범위',
     server: 'strategy',
-    apis: [
-      'GET /admin/v1/strategies',
-      'POST /admin/v1/strategies/{id}/enable',
-      'POST /admin/v1/strategies/{id}/disable',
-    ],
+  },
+  {
+    slug: 'rights',
+    label: '배당·분할',
+    summary: 'DART·EDGAR에서 모은 배당·분할 일정, 확인하고 반영하기와 보류',
+    server: 'corporate-action',
+  },
+  {
+    slug: 'insight',
+    label: '공시',
+    summary: 'DART·EDGAR 공시 수집 상태, 지금 수집, 검색 다시 만들기',
+    server: 'insight',
   },
   {
     slug: 'messages',
     label: '메시지',
-    summary: '처리 실패 메시지(DLQ) 목록과 다시 처리',
-    server: '해당 토픽을 구독하는 각 서버',
-    apis: ['GET /admin/v1/dlq?topic=', 'POST /admin/v1/dlq/{topic}/{eventId}/retry'],
+    summary: '처리하지 못한 메시지(DLQ) 목록과 다시 처리',
+    server: '해당 토픽을 받는 각 서버',
+    wait: {
+      reason: '각 서버의 메시지 관리 API가 아직 없어요',
+      apis: ['GET /admin/v1/dlq?topic=', 'POST /admin/v1/dlq/replay'],
+    },
   },
   {
     slug: 'traces',
     label: '추적',
-    summary: '추적 ID나 주문 ID로 서버를 넘나든 전체 기록 조회',
-    server: '데이터 플랫폼 (Elasticsearch)',
-    apis: ['GET /admin/v1/traces/{traceId}', 'GET /admin/v1/traces?orderId='],
+    summary: '추적 ID나 주문 ID로 gateway부터 증권사 서버까지 모든 서버 로그 찾기',
+    server: 'ClickStack (HyperDX)',
   },
-  {
-    slug: 'stats',
-    label: '통계',
-    summary: '데이터 플랫폼 대시보드 바로가기',
-    server: 'Grafana',
-    apis: ['GET /admin/v1/links'],
-  },
-  {
-    slug: 'audit',
-    label: '감사',
-    summary: '누가 언제 무엇을 바꿨는지',
-    server: 'admin',
-    apis: ['GET /admin/v1/audit?from=&to=&action=&target='],
-  },
+  { slug: 'stats', label: '통계', summary: 'Grafana·HyperDX·Flink·Jaeger·Temporal·Trino 바로가기', server: 'admin' },
+  { slug: 'audit', label: '감사', summary: '누가 언제 무엇을 했는지, 고칠 수 없는 기록', server: 'admin' },
 ];
 
 export const findSection = (slug: string) => sections.find((item) => item.slug === slug);

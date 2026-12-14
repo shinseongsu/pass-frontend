@@ -8,6 +8,7 @@ import { AppShell } from '@/components/layout/app-shell';
 import { useVirtualAccount } from '@/hooks/use-virtual-account';
 import { useVirtualDaily } from '@/hooks/use-virtual-daily';
 import { openStatuses } from '@/lib/order-text';
+import { RightsList } from '@/components/orders/rights-list';
 import { AssetMix } from './asset-mix';
 import { VirtualSummary } from './virtual-summary';
 import { PendingLine, VirtualHoldings } from './virtual-holdings';
@@ -69,6 +70,7 @@ export function VirtualView() {
         <div className="col">
           <PendingLine count={waiting} />
           <AssetMix balance={balance} currency={currency} />
+          <RightsList accountId={accountId} limit={3} />
         </div>
       </div>
     </AppShell>

@@ -35,6 +35,7 @@ export {
   fetchProviders,
   socialLoginUrl,
   socialLinkUrl,
+  socialStepUpUrl,
   fetchPendingSignUp,
   completeSocialSignUp,
   fetchLoginMethods,
@@ -54,6 +55,13 @@ export {
   type OperatorView,
   type OperatorSession,
 } from './operator';
+// Admin API (02 6.3, 12단계): kill switch and limits, order operations, status and audit.
+export * from './admin/risk';
+export * from './admin/ops';
+export * from './admin/status';
+export * from './admin/strategies';
+export * from './admin/corporate-actions';
+export * from './admin/insight';
 export {
   searchInstruments,
   fetchInstrument,
@@ -107,6 +115,8 @@ export {
   type RiskLimits,
 } from './orders';
 export { fetchNotifications, type UserNotification } from './notifications';
+export * from './strategies';
+export * from './backtests';
 export { fetchMarketNow, fetchMarketHealth, type MarketNow, type MarketHealth } from './market-status';
 export { marketToday, sinceStart, todayGain, type Gain } from './returns';
 export {
@@ -122,3 +132,6 @@ export {
   type CryptoPair,
   type CoinQuote,
 } from './crypto';
+export { fetchAccountCorporateActions, type AccountCorporateAction } from './rights';
+// 공시·검색·관계·순위 (07 C6, 17단계).
+export * from './insight';

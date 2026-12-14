@@ -63,9 +63,10 @@ export const alert = style({
   padding: '12px 16px',
   borderRadius: 10,
   fontSize: 13,
-  border: '1px solid #e4d4bb',
-  background: '#fffcf7',
-  color: '#875819',
+  // T-17: design values from packages/tokens only.
+  border: `1px solid ${theme.color.line}`,
+  background: theme.color.warningSoft,
+  color: theme.color.warning,
 });
 export const info = style([
   alert,
