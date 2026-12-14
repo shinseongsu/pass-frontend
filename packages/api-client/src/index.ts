@@ -62,6 +62,8 @@ export * from './admin/status';
 export * from './admin/strategies';
 export * from './admin/corporate-actions';
 export * from './admin/insight';
+export * from './admin/members';
+export * from './admin/order-lookup';
 export {
   searchInstruments,
   fetchInstrument,

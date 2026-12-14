@@ -1,4 +1,5 @@
 'use client';
+import { Suspense } from 'react';
 import { AuditPanel } from './panels/audit-panel';
 import { BrokersPanel } from './panels/brokers-panel';
 import { CorporateActionsPanel } from './panels/corporate-actions-panel';
@@ -10,6 +11,7 @@ import { LedgerHoldsPanel } from './panels/ledger-holds-panel';
 import { LimitsPanel } from './panels/limits-panel';
 import { LinksPanel } from './panels/links-panel';
 import { MarketPanel } from './panels/market-panel';
+import { MembersView, OrderLookupView } from './reads/members-view';
 import { StrategiesPanel } from './panels/strategies-panel';
 import { StrategyRunsPanel } from './panels/strategy-runs-panel';
 import { TracesPanel } from './panels/traces-panel';
@@ -17,8 +19,19 @@ import { UnknownOrdersPanel } from './panels/unknown-orders-panel';
 import * as styles from '@/styles/panel.css';
 
 const panels: Record<string, () => React.ReactNode> = {
+  // 고객 조회 (02 6.3.1): the member page reads `?id=` from the address, so it waits for it inside Suspense.
+  members: () => (
+    <Suspense>
+      <MembersView />
+    </Suspense>
+  ),
+  'order-lookup': () => <OrderLookupView />,
   emergency: () => <KillSwitchPanel />,
-  limits: () => <LimitsPanel />,
+  limits: () => (
+    <Suspense>
+      <LimitsPanel />
+    </Suspense>
+  ),
   orders: () => (
     <>
       <UnknownOrdersPanel />
@@ -34,10 +47,10 @@ const panels: Record<string, () => React.ReactNode> = {
   market: () => <MarketPanel />,
   instruments: () => <InstrumentsPanel />,
   strategies: () => (
-    <>
+    <Suspense>
       <StrategiesPanel />
       <StrategyRunsPanel />
-    </>
+    </Suspense>
   ),
   rights: () => <CorporateActionsPanel />,
   insight: () => <InsightPanel />,

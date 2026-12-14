@@ -9,7 +9,8 @@
     "platforms": ["ios", "android"],
     "plugins": ["expo-router"],
     "extra": {
-      "apiBaseUrl": "http://127.0.0.1:8080"
+      "apiBaseUrl": "http://127.0.0.1:8080",
+      "streamBaseUrl": "http://127.0.0.1:8180"
     }
   }
 }

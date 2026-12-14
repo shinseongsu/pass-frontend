@@ -12,7 +12,15 @@ const config: NextConfig = {
   turbopack: { root: path.resolve(__dirname, '../..') },
   devIndicators: false,
   async rewrites() {
-    return [{ source: '/api/:path*', destination: 'http://127.0.0.1:8080/api/:path*' }];
+    // Live streams and the stream's symbol list go to the stream gateway (8180); every other /api call to 8080.
+    // The first matching rule wins, so the stream paths come first.
+    const stream = 'http://127.0.0.1:8180';
+    return [
+      { source: '/api/v1/market/stream', destination: `${stream}/api/v1/market/stream` },
+      { source: '/api/v1/market/streams/:path*', destination: `${stream}/api/v1/market/streams/:path*` },
+      { source: '/api/v1/accounts/stream', destination: `${stream}/api/v1/accounts/stream` },
+      { source: '/api/:path*', destination: 'http://127.0.0.1:8080/api/:path*' },
+    ];
   },
   async headers() {
     return [

@@ -13,7 +13,7 @@ const resultName: Record<string, string> = {
   UNKNOWN: '결과 모름',
 };
 
-/** 감사 기록 (02 4.2): newest first, two lines per action. Lines are never changed; the chain is checked daily. */
+/** 감사 기록 (02 4.2): newest first, two lines per action and one per customer lookup (조회, 02 6.3.1). Lines are never changed; the chain is checked daily. */
 export function AuditPanel() {
   const { state } = useAdminData(load);
   return (
@@ -45,6 +45,7 @@ export function AuditPanel() {
                       <td className={styles.td}>{when(line.occurredAt)}</td>
                       <td className={`${styles.td} ${styles.mono}`}>
                         {line.action}
+                        {line.phase === 'READ' ? ' · 조회' : ''}
                         {line.stepUp ? ' · OTP' : ''}
                       </td>
                       <td className={`${styles.td} ${styles.mono}`}>{line.targetId ?? '—'}</td>

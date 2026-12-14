@@ -9,6 +9,18 @@ export type AdminSection = {
 };
 
 export const sections: AdminSection[] = [
+  {
+    slug: 'members',
+    label: '회원',
+    summary: '회원 찾기, 상세와 가상계좌·주문·원장. 조회 사유와 함께 모든 조회가 감사 기록에 남아요',
+    server: 'auth, account, trade, broker-virtual',
+  },
+  {
+    slug: 'order-lookup',
+    label: '주문 조회',
+    summary: '모든 회원의 주문을 회원·계좌·종목·상태·기간으로 찾고 상태 변화와 체결 보기',
+    server: 'trade',
+  },
   { slug: 'emergency', label: '긴급 조치', summary: '모든 새 주문 멈추기와 다시 받기', server: 'risk' },
   { slug: 'limits', label: '한도', summary: '시장별 기본값, 운영자가 덮어쓴 한도와 바꾸기', server: 'risk' },
   {

@@ -1,10 +1,12 @@
 'use client';
 import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { changeLimit, fetchLimits, formatMoney, type LimitTable } from '@pass/api-client';
 import { useAdminData } from '@/lib/use-admin-data';
 import { ActionForm } from '../action-form';
 import { LoadState, when } from '../loaded';
 import { limitLabel } from './limit-labels';
+import { FilterNote } from '../reads/filter-note';
 import * as styles from '@/styles/panel.css';
 
 const load = (signal: AbortSignal) => fetchLimits({ signal });
@@ -30,10 +32,13 @@ export function LimitsPanel() {
 }
 
 function Overrides({ table }: { table: LimitTable }) {
-  const rows = table.overrides;
+  // From a member page (`?scope=USER:<id>`, 02 6.3.1): only that member's overrides.
+  const scope = useSearchParams().get('scope');
+  const rows = table.overrides.filter((row) => !scope || row.scope === scope);
   return (
     <section className={styles.card} aria-label="덮어쓴 한도">
       <h2 className={styles.cardTitle}>덮어쓴 한도</h2>
+      {scope && <FilterNote text={`${scope}만 보는 중`} href="/limits" />}
       {rows.length === 0 ? (
         <p className={styles.empty}>덮어쓴 한도가 없어요. 모두 기본값으로 검사해요</p>
       ) : (

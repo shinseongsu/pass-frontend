@@ -75,9 +75,9 @@ pnpm dev:admin    # 관리자 3003
 pnpm dev:mobile   # Expo 개발 서버
 ```
 
-브라우저에서 http://127.0.0.1:3000 을 엽니다. 화면을 쓰려면 Spring Boot API 서버(입구 gateway)가 같은 컴퓨터의 8080번 포트에서 실행 중이어야 합니다. Next.js는 브라우저의 `/api` 요청을 `http://127.0.0.1:8080/api`로, 관리자 화면의 `/admin/v1` 요청을 `http://127.0.0.1:8080/admin/v1`로 전달합니다.
+브라우저에서 http://127.0.0.1:3000 을 엽니다. 화면을 쓰려면 Spring Boot 입구(gateway)가 같은 컴퓨터에서 실행 중이어야 합니다. gateway는 한 프로그램을 세 번 띄웁니다: 사용자 API 8080, 실시간 스트림 8180, 관리자 API 8190. Next.js는 브라우저의 `/api` 요청을 `http://127.0.0.1:8080/api`로, 실시간 스트림(`/api/v1/market/stream`, `/api/v1/market/streams/**`, `/api/v1/accounts/stream`)은 `http://127.0.0.1:8180`으로, 관리자 화면의 `/admin/v1` 요청을 `http://127.0.0.1:8190/admin/v1`로 전달합니다. 루트의 `pnpm dev`·`pnpm dev:api`가 셋을 함께 띄웁니다.
 
-모바일 앱은 `apps/mobile/app.json`의 `extra.apiBaseUrl`(기본 `http://127.0.0.1:8080`)로 API 서버를 부릅니다. iOS 시뮬레이터는 그대로, 안드로이드 에뮬레이터는 `10.0.2.2`, 실제 휴대폰은 같은 와이파이의 컴퓨터 주소로 바꿔야 합니다.
+모바일 앱은 `apps/mobile/app.json`의 `extra.apiBaseUrl`(기본 `http://127.0.0.1:8080`)로 API 서버를, 실시간 스트림을 붙일 때는 `extra.streamBaseUrl`(기본 `http://127.0.0.1:8180`)을 부릅니다. iOS 시뮬레이터는 그대로, 안드로이드 에뮬레이터는 `10.0.2.2`, 실제 휴대폰은 같은 와이파이의 컴퓨터 주소로 바꿔야 합니다.
 
 ## 계좌 연결
 

@@ -37,7 +37,8 @@ export type QuoteHealth = {
 export type AuditLine = {
   id: number;
   operationId: string;
-  phase: 'REQUESTED' | 'COMPLETED';
+  /** READ = one line of a customer lookup (02 6.3.1); actions have REQUESTED and COMPLETED. */
+  phase: 'REQUESTED' | 'COMPLETED' | 'READ';
   action: string;
   actorOperatorId: string;
   targetServer: string;

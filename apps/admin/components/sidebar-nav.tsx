@@ -11,10 +11,12 @@ import {
   Gauge,
   Inbox,
   ListChecks,
+  ReceiptText,
   PlugZap,
   ScrollText,
   Search,
   ShieldAlert,
+  UserSearch,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
@@ -22,6 +24,8 @@ import { sections } from '@/lib/sections';
 import * as styles from '@/styles/shell.css';
 
 const icons: Record<string, LucideIcon> = {
+  members: UserSearch,
+  'order-lookup': ReceiptText,
   emergency: ShieldAlert,
   limits: Gauge,
   orders: ListChecks,

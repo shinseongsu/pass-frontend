@@ -12,8 +12,8 @@ const config: NextConfig = {
   turbopack: { root: path.resolve(__dirname, '../..') },
   devIndicators: false,
   async rewrites() {
-    // Admin screens only talk to the admin API through the gateway.
-    return [{ source: '/admin/v1/:path*', destination: 'http://127.0.0.1:8080/admin/v1/:path*' }];
+    // Admin screens only talk to the admin API, through the admin gateway (8190). The customer gateway (8080) has no /admin/v1.
+    return [{ source: '/admin/v1/:path*', destination: 'http://127.0.0.1:8190/admin/v1/:path*' }];
   },
   async headers() {
     return [
