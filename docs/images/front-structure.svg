@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="960" viewBox="0 0 2000 960" font-family="'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker></defs>
+<rect width="2000" height="960" fill="#FFFFFF"/>
+<text x="40" y="64" font-size="32" font-weight="800" fill="#111827" text-anchor="start">pass 프런트 구조</text>
+<text x="40" y="96" font-size="16" font-weight="400" fill="#6B7280" text-anchor="start">무엇이 있는지보다 “어떤 규칙으로 나눴는지”를 그렸습니다. 번호는 왼쪽 이유와 짝입니다.</text>
+<rect x="40" y="120" width="520" height="800" rx="22" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.6"/>
+<text x="64" y="162" font-size="21" font-weight="800" fill="#111827" text-anchor="start">이렇게 나눈 이유</text>
+<circle cx="78" cy="208" r="14" fill="#3182F6"/>
+<text x="78" y="213" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="104" y="214" font-size="18" font-weight="800" fill="#111827" text-anchor="start">쓰는 사람별로 앱을 나눈다</text>
+<text x="104" y="242" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">투자자 웹, 운영자 관리자, 휴대폰 앱.</text>
+<text x="104" y="264" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">운영 화면은 투자 화면과 주소·로그인을 따로 둔다.</text>
+<circle cx="78" cy="306" r="14" fill="#3182F6"/>
+<text x="78" y="311" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="104" y="312" font-size="18" font-weight="800" fill="#111827" text-anchor="start">한 저장소, 공통 규칙은 한 벌</text>
+<text x="104" y="340" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">색·API 형식·상태 규칙을 앱마다 복사하면 어긋난다.</text>
+<text x="104" y="362" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">pnpm 워크스페이스 패키지로 한 곳에만 둔다.</text>
+<circle cx="78" cy="404" r="14" fill="#3182F6"/>
+<text x="78" y="409" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="104" y="410" font-size="18" font-weight="800" fill="#111827" text-anchor="start">의존은 한 방향</text>
+<text x="104" y="438" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">앱 → 패키지만 허용. 앱끼리 가져오지 않고,</text>
+<text x="104" y="460" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">패키지는 앱을 모른다.</text>
+<circle cx="78" cy="502" r="14" fill="#3182F6"/>
+<text x="78" y="507" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="104" y="508" font-size="18" font-weight="800" fill="#111827" text-anchor="start">값은 같이, 그리는 법은 따로</text>
+<text x="104" y="536" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">tokens 한 벌을 웹은 vanilla-extract, 앱은</text>
+<text x="104" y="558" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">StyleSheet로 그린다. 컴포넌트 이름·종류는 같게.</text>
+<circle cx="78" cy="600" r="14" fill="#3182F6"/>
+<text x="78" y="605" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="104" y="606" font-size="18" font-weight="800" fill="#111827" text-anchor="start">서버 호출은 api-client 한 곳</text>
+<text x="104" y="634" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">gateway만 부르고 결과는 성공·실패 한 모양.</text>
+<text x="104" y="656" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">증권사 키·토큰·계좌번호는 화면에 두지 않는다.</text>
+<circle cx="78" cy="698" r="14" fill="#3182F6"/>
+<text x="78" y="703" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="104" y="704" font-size="18" font-weight="800" fill="#111827" text-anchor="start">규칙과 플랫폼 기능을 나눈다</text>
+<text x="104" y="732" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">state는 React·Jotai만 쓴다. localStorage·</text>
+<text x="104" y="754" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">EventSource 같은 브라우저 기능은 앱 안에만.</text>
+<circle cx="78" cy="796" r="14" fill="#3182F6"/>
+<text x="78" y="801" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="104" y="802" font-size="18" font-weight="800" fill="#111827" text-anchor="start">작게 유지한다</text>
+<text x="104" y="830" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">파일은 150줄 미만. 두 곳 이상에서 쓰는 것만</text>
+<text x="104" y="852" font-size="14.5" font-weight="400" fill="#374151" text-anchor="start">패키지로 올리고, 화면 고유 스타일은 앱에 둔다.</text>
+<rect x="600" y="120" width="1000" height="205" rx="16" fill="#F3F4F6" fill-opacity="0.75"/>
+<text x="618" y="150" font-size="16" font-weight="800" fill="#374151" text-anchor="start">화면 (apps)</text>
+<text x="618" y="172" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">쓰는 사람별로 따로 · Next.js 둘, Expo 하나</text>
+<circle cx="1580" cy="120" r="14" fill="#3182F6"/>
+<text x="1580" y="125" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="620" y="190" width="310" height="115" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<svg x="636" y="204" width="24" height="24" viewBox="0 0 24 24"><path fill="#000000" d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>
+<text x="670" y="223" font-size="18" font-weight="800" fill="#111827" text-anchor="start">apps/web</text>
+<text x="638" y="252" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">투자자 대시보드 · 주문 · 코인 · 자동 주문</text>
+<text x="638" y="274" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">쓰는 것: ds-web · state · api-client</text>
+<rect x="945" y="190" width="310" height="115" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<svg x="961" y="204" width="24" height="24" viewBox="0 0 24 24"><path fill="#000000" d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>
+<text x="995" y="223" font-size="18" font-weight="800" fill="#111827" text-anchor="start">apps/admin</text>
+<text x="963" y="252" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">운영자 화면 · 감사 · 한도 · 배당 확인</text>
+<text x="963" y="274" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">쓰는 것: ds-web · api-client</text>
+<rect x="1270" y="190" width="310" height="115" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<svg x="1286" y="204" width="24" height="24" viewBox="0 0 24 24"><path fill="#1C2024" d="M0 20.084c.043.53.23 1.063.718 1.778.58.849 1.576 1.315 2.303.567.49-.505 5.794-9.776 8.35-13.29a.761.761 0 011.248 0c2.556 3.514 7.86 12.785 8.35 13.29.727.748 1.723.282 2.303-.567.57-.835.728-1.42.728-2.046 0-.426-8.26-15.798-9.092-17.078-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z"/></svg>
+<text x="1320" y="223" font-size="18" font-weight="800" fill="#111827" text-anchor="start">apps/mobile</text>
+<text x="1288" y="252" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">휴대폰 앱 (React Native)</text>
+<text x="1288" y="274" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">쓰는 것: ds-native · state · api-client</text>
+<text x="620" y="352" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">localStorage · EventSource(실시간 시세) 같은 플랫폼 기능은 여기에만</text>
+<circle cx="605" cy="348" r="11" fill="#3182F6"/>
+<text x="605" y="353" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<polyline points="1100,362 1100,412" fill="none" stroke="#1F2937" stroke-width="2.4" marker-end="url(#head)"/>
+<text x="1120" y="394" font-size="15" fill="#111827" text-anchor="start" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">앱 → 패키지 한 방향</text>
+<circle cx="1300" cy="389" r="14" fill="#3182F6"/>
+<text x="1300" y="394" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="600" y="416" width="1000" height="520" rx="16" fill="#F3F4F6" fill-opacity="0.75"/>
+<text x="618" y="446" font-size="16" font-weight="800" fill="#374151" text-anchor="start">공통 규칙 (packages)</text>
+<text x="618" y="468" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">앱이 가져다 쓰기만 함 · 두 곳 이상에서 쓰는 것만</text>
+<circle cx="1580" cy="416" r="14" fill="#3182F6"/>
+<text x="1580" y="421" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="620" y="486" width="300" height="100" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<text x="638" y="519" font-size="18" font-weight="800" fill="#111827" text-anchor="start">ds-web</text>
+<text x="638" y="548" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">웹 부품 (vanilla-extract)</text>
+<text x="638" y="570" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">빌드 때 CSS 파일로</text>
+<rect x="940" y="486" width="300" height="100" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<text x="958" y="519" font-size="18" font-weight="800" fill="#111827" text-anchor="start">ds-native</text>
+<text x="958" y="548" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">앱 부품 (StyleSheet)</text>
+<text x="958" y="570" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">같은 이름 · 같은 종류</text>
+<rect x="1260" y="486" width="320" height="100" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<text x="1278" y="519" font-size="18" font-weight="800" fill="#111827" text-anchor="start">state</text>
+<text x="1278" y="548" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">Jotai 상태 규칙</text>
+<text x="1278" y="570" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">React·Jotai만, 브라우저 기능 없음</text>
+<rect x="620" y="656" width="620" height="100" rx="14" fill="#EFF6FF" stroke="#3182F6" stroke-width="2.6"/>
+<text x="638" y="689" font-size="18" font-weight="800" fill="#111827" text-anchor="start">tokens</text>
+<text x="638" y="718" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">색 · 간격 · 글자 · 모서리 값 한 벌 (숫자로 저장)</text>
+<text x="638" y="740" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">웹은 CSS 변수로, 앱은 숫자 그대로</text>
+<circle cx="1220" cy="656" r="14" fill="#3182F6"/>
+<text x="1220" y="661" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="1260" y="656" width="320" height="100" rx="14" fill="#EFF6FF" stroke="#3182F6" stroke-width="2.6"/>
+<text x="1278" y="689" font-size="18" font-weight="800" fill="#111827" text-anchor="start">api-client</text>
+<text x="1278" y="718" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">서버 호출은 여기 한 곳</text>
+<text x="1278" y="740" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">결과 { ok, data } | { ok, error }</text>
+<circle cx="1560" cy="656" r="14" fill="#3182F6"/>
+<text x="1560" y="661" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<polyline points="770,586 770,652" fill="none" stroke="#1F2937" stroke-width="2.4" marker-end="url(#head)"/>
+<polyline points="1090,586 1090,652" fill="none" stroke="#1F2937" stroke-width="2.4" marker-end="url(#head)"/>
+<polyline points="1420,586 1420,652" fill="none" stroke="#1F2937" stroke-width="2.4" marker-end="url(#head)"/>
+<rect x="620" y="800" width="960" height="90" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.6"/>
+<text x="638" y="833" font-size="18" font-weight="800" fill="#111827" text-anchor="start">config</text>
+<text x="638" y="862" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">ESLint (150줄 제한) · TypeScript · Prettier 공통 설정 — 모든 패키지·앱이 씀</text>
+<circle cx="1560" cy="800" r="14" fill="#3182F6"/>
+<text x="1560" y="805" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="1650" y="600" width="320" height="212" rx="16" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.4"/>
+<svg x="1668" y="616" width="26" height="26" viewBox="0 0 24 24"><path fill="#6DB33F" d="M21.8537 1.4158a10.4504 10.4504 0 0 1-1.284 2.2471A11.9666 11.9666 0 1 0 3.8518 20.7757l.4445.3951a11.9543 11.9543 0 0 0 19.6316-8.2971c.3457-3.0126-.568-6.8649-2.0743-11.458zM5.5805 20.8745a1.0174 1.0174 0 1 1-.1482-1.4323 1.0396 1.0396 0 0 1 .1482 1.4323zm16.1991-3.5806c-2.9385 3.9263-9.2601 2.5928-13.2852 2.7904 0 0-.7161.0494-1.4323.1481 0 0 .2717-.1234.6174-.2469 2.8398-.9877 4.1732-1.1853 5.9018-2.0743 3.2349-1.6545 6.4698-5.2844 7.1118-9.0379-1.2347 3.6053-4.9881 6.7167-8.3959 7.9761-2.3459.8643-6.5685 1.7039-6.5685 1.7039l-.1729-.0988c-2.8645-1.4076-2.9632-7.6304 2.2718-9.6306 2.2966-.889 4.4696-.395 6.9637-.9877 2.6422-.6174 5.7043-2.5929 6.939-5.1857 1.3828 4.1732 3.062 10.643.0493 14.6434z"/></svg>
+<text x="1704" y="638" font-size="17" font-weight="800" fill="#111827" text-anchor="start">backend gateway</text>
+<text x="1670" y="672" font-size="14" font-weight="600" fill="#16A34A" text-anchor="start">:8080 하나만 부름</text>
+<text x="1670" y="700" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">웹 /api · 관리자 /admin/v1</text>
+<text x="1670" y="722" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">→ Next.js가 8080으로 넘김</text>
+<text x="1670" y="756" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">증권사 키·비밀값은</text>
+<text x="1670" y="778" font-size="13.5" font-weight="400" fill="#6B7280" text-anchor="start">이 뒤 서버에만 있음</text>
+<polyline points="1580,706 1646,706" fill="none" stroke="#1F2937" stroke-width="2.4" marker-end="url(#head)"/>
+</svg>
