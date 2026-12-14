@@ -6,6 +6,10 @@
 
 ![pass 아키텍처](docs/images/architecture.png)
 
+### 관리자
+
+![pass 관리자 아키텍처](docs/images/admin-architecture.png)
+
 ## 구성
 
 pnpm 워크스페이스입니다. 설계와 규칙은 [docs/프런트-아키텍처.md](docs/프런트-아키텍처.md)에 있습니다.
